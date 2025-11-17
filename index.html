@@ -1,0 +1,223 @@
+ffffff<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>INÈS SHOP – Boutique Chic</title>
+  <meta name="description" content="INÈS SHOP — Vente de vêtements et de chaussures pour femmes et hommes.">
+  <style>
+    :root{
+      --bg:#fff0f5; /* rose clair */
+      --accent:#e75480; /* rose vif */
+      --text:#2d2d2d;
+      --muted:#777;
+      --card:#ffffff;
+      --radius:16px;
+      --maxwidth:1100px;
+    }
+    *{box-sizing:border-box;margin:0;padding:0;}
+    body{
+      font-family:'Poppins',sans-serif;
+      background:linear-gradient(180deg,#fff0f5,#ffe6f0);
+      color:var(--text);
+      display:flex;justify-content:center;padding:40px 16px;
+    }
+    .container{width:100%;max-width:var(--maxwidth)}
+
+    header{
+      display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;
+    }
+    .brand{
+      display:flex;align-items:center;gap:10px;
+    }
+    .logo{
+      width:60px;height:60px;border-radius:14px;background:var(--accent);
+      display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;
+      font-size:20px;box-shadow:0 6px 18px rgba(231,84,128,0.3);
+    }
+    h1{font-size:24px;margin:0;color:var(--accent)}
+    nav a{margin:0 8px;color:var(--accent);text-decoration:none;font-weight:500;}
+    nav a:hover{text-decoration:underline;}
+
+    main{display:grid;grid-template-columns:1fr 350px;gap:20px;}
+
+    .hero{
+      background:var(--card);border-radius:var(--radius);padding:24px;box-shadow:0 8px 22px rgba(0,0,0,0.1);
+    }
+    .hero h2{color:var(--accent);font-size:28px;margin-bottom:10px;}
+    .hero p{color:var(--muted);font-size:15px;margin-bottom:18px;}
+
+    .product-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;}
+    .product{
+      background:var(--card);border-radius:var(--radius);padding:10px;text-align:center;box-shadow:0 4px 12px rgba(0,0,0,0.05);
+    }
+    .product img{width:100%;height:200px;object-fit:cover;border-radius:var(--radius);}
+    .product h3{font-size:16px;margin-top:10px;color:var(--accent)}
+    .product p{margin:6px 0;color:var(--text);font-weight:600;}
+
+    .side{
+      background:var(--card);border-radius:var(--radius);padding:20px;box-shadow:0 8px 22px rgba(0,0,0,0.05);
+    }
+
+    form{display:flex;flex-direction:column;gap:10px;margin-top:10px;}
+    input,textarea,button{padding:10px;border-radius:8px;border:1px solid #ddd;}
+    button{background:var(--accent);color:#fff;border:none;font-weight:600;cursor:pointer;}
+    button:hover{opacity:0.9;}
+
+    footer{text-align:center;margin-top:20px;color:var(--muted);font-size:13px;}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">IS</div>
+        <div>
+          <h1>INÈS SHOP</h1>
+          <div class="muted">Boutique de vêtements et chaussures</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#articles">Articles</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" id="articles">
+        <h2>Découvrez nos nouveautés</h2>
+        <p>INÈS SHOP vous propose des vêtements et chaussures de qualité à prix abordables. Ajoutez facilement de nouveaux articles avec leurs photos et prix !</p>
+
+        <div class="product-grid" id="productGrid">
+          <!-- Articles affichés ici -->
+          <div class="product">
+            <img src="image habit1.png" alt="Robe chic">
+            <h3>Robe Chic Rose</h3>
+            <p>Prix : 25 000 FCFA</p>
+          </div>
+          <div class="product">
+            <img src="image chaussure1.png" alt="Chaussure femme">
+            <h3>Chaussures Élégantes</h3>
+            <p>Prix : 30 000 FCFA</p>
+          </div>
+        </div>
+
+        <h3 style="margin-top:20px;color:var(--accent)">Ajouter un nouvel article</h3>
+        <form id="addProductForm">
+          <input type="text" name="title" placeholder="Nom de l'article" required>
+          <input type="text" name="price" placeholder="Prix (en FCFA)" required>
+          <input type="url" name="image" placeholder="Lien de l'image (URL)" required>
+          <button type="submit">Ajouter l'article</button>
+        </form>
+      </section>
+
+      <aside class="side" id="contact">
+        <h2 style="color:var(--accent);">Contactez-nous</h2>
+        <p>Pour toute commande ou question, contactez INÈS SHOP directement sur WhatsApp :</p>
+        <a href="https://wa.me/22657964114" target="_blank"><button>📱 WhatsApp : +226 57 96 41 14</button></a>
+
+        <form id="contactForm">
+          <input name="name" placeholder="Votre nom" required>
+          <input name="email" placeholder="Votre email" type="email" required>
+          <textarea name="message" placeholder="Votre message"></textarea>
+          <button type="submit">Envoyer</button>
+        </form>
+        <div id="status" class="muted"></div>
+      </aside>
+    </main>
+
+    <footer>
+      © 2025 INÈS SHOP — Votre élégance, notre passion.
+    </footer>
+  </div>
+
+  <script>
+    // Ajout dynamique de produits
+    document.getElementById('addProductForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const grid = document.getElementById('productGrid');
+      const f = e.target;
+      const card = document.createElement('div');
+      card.className = 'product';
+      card.innerHTML = `<img src="${f.image.value}" alt="${f.title.value}"><h3>${f.title.value}</h3><p>Prix : ${f.price.value} FCFA</p>`;
+      grid.appendChild(card);
+      f.reset();
+    });
+
+    // Simuler envoi de contact
+    document.getElementById('contactForm').addEventListener('submit', e => {
+      e.preventDefault();
+      document.getElementById('status').textContent = 'Message envoyé ! Merci pour votre intérêt.';
+      e.target.reset();
+    });
+  </script>
+</body>
+</html>
+
+====================================================================
+--- db/schema.sql ---
+====================================================================
+CREATE TABLE IF NOT EXISTS products (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  title VARCHAR(200) NOT NULL,
+  image_url TEXT,
+  price INTEGER NOT NULL,
+  currency VARCHAR(8) DEFAULT 'FCFA',
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS contacts (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  name VARCHAR(150) NOT NULL,
+  email VARCHAR(255) NOT NULL,
+  message TEXT,
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+
+====================================================================
+--- server.js ---
+====================================================================
+const express = require('express');
+const sqlite3 = require('sqlite3').verbose();
+const path = require('path');
+const bodyParser = require('body-parser');
+const cors = require('cors');
+
+const app = express();
+app.use(cors());
+app.use(bodyParser.json());
+app.use(express.static(path.join(__dirname)));
+
+const db = new sqlite3.Database('ines_shop.db');
+
+// Création tables
+const initSQL = `CREATE TABLE IF NOT EXISTS products (id INTEGER PRIMARY KEY AUTOINCREMENT,title TEXT,image_url TEXT,price INTEGER,currency TEXT DEFAULT 'FCFA',created_at DATETIME DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE IF NOT EXISTS contacts (id INTEGER PRIMARY KEY AUTOINCREMENT,name TEXT,email TEXT,message TEXT,created_at DATETIME DEFAULT CURRENT_TIMESTAMP);`;
+db.exec(initSQL);
+
+// Routes API
+app.post('/api/product', (req,res)=>{
+  const {title,image,price} = req.body;
+  db.run('INSERT INTO products (title,image_url,price) VALUES (?,?,?)',[title,image,price],function(err){
+    if(err) return res.status(500).json({error:'DB error'});
+    res.json({ok:true,id:this.lastID});
+  });
+});
+
+app.get('/api/products',(req,res)=>{
+  db.all('SELECT * FROM products ORDER BY created_at DESC',(err,rows)=>{
+    if(err) return res.status(500).json({error:'DB error'});
+    res.json(rows);
+  });
+});
+
+app.post('/api/contact',(req,res)=>{
+  const {name,email,message}=req.body;
+  db.run('INSERT INTO contacts (name,email,message) VALUES (?,?,?)',[name,email,message],err=>{
+    if(err) return res.status(500).json({error:'DB error'});
+    res.json({ok:true});
+  });
+});
+
+const PORT=process.env.PORT||3000;
+app.listen(PORT,()=>console.log(`INÈS SHOP en ligne sur http://localhost:${PORT}`));
